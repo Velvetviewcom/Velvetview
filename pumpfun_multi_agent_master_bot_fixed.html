@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pump.fun Multi-Agent Master Bot (LIVE)</title>
+<style>
+:root{--bg:#080c09;--p:#121a14;--p2:#17231a;--line:#2d3c31;--txt:#eef7ef;--muted:#95a69a;--g:#a8ff60;--r:#ff7b83;--y:#ffd477;--blue:#83c9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#1c3b22,transparent 36%),var(--bg);color:var(--txt);font:14px/1.5 system-ui,Arial,sans-serif}.wrap{max-width:1250px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:10px}.logo{height:42px;width:42px;display:grid;place-items:center;border-radius:12px;background:var(--g);color:#111b0d;font-size:22px;font-weight:950}.brand h1{font-size:17px;margin:0}.brand small{color:var(--muted)}.pill,.tag{font-size:10px;font-weight:850;border-radius:20px;padding:5px 9px;border:1px solid #4b673e;color:var(--g);background:#192817}.warn{background:#292112;border:1px solid #705b2d;color:#f5d993;padding:11px 13px;border-radius:11px;margin-bottom:13px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:13px}.card,.panel{background:linear-gradient(145deg,var(--p2),var(--p));border:1px solid var(--line);border-radius:14px;padding:14px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:21px;margin-top:4px}.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:13px}.panel{margin-bottom:13px}.head{display:flex;justify-content:space-between;align-items:center;gap:8px}.panel h2{font-size:14px;margin:0 0 11px}.muted,.hint{color:var(--muted)}.hint{font-size:10px;margin:9px 0 0}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);font-size:11px}th{color:var(--muted)}.sub{display:block;color:var(--muted);font-size:10px}.green{color:var(--g)}.red{color:var(--r)}.yellow{color:var(--y)}button{cursor:pointer;border-radius:8px;padding:8px 10px;font-weight:800;border:1px solid #405345;background:#253329;color:var(--txt)}button:disabled{opacity:.5;cursor:not-allowed}button.primary,.buy{background:var(--g);color:#111b0d;border:0}button.stop,.sell{background:#482329;color:#ffb2b7;border-color:#78434a}.agents{display:grid;grid-template-columns:1fr 1fr;gap:8px}.agent{padding:10px;border:1px solid var(--line);border-radius:10px;background:#0d140f}.agent b{display:block;font-size:12px}.agent small{font-size:10px;color:var(--muted)}.status{font-size:9px;font-weight:800}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.field input,.field select,.field textarea{width:100%;background:#0a100c;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}.field.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pos{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.empty{text-align:center;padding:14px;color:var(--muted)}.log{max-height:190px;overflow:auto;font-size:11px;color:var(--muted)}.log div{padding:5px 0;border-bottom:1px solid var(--line)}.footer{text-align:center;color:#718176;font-size:10px;padding:15px}.toast{display:none;position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#eaffdc;color:#17200f;padding:10px 14px;border-radius:9px;font-weight:800;z-index:9;max-width:92vw}
+.wal{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.addr{font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;background:#0a100c;border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}.sec{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.sec.open{display:block}.row{display:flex;gap:6px}.row input{flex:1;min-width:0;background:#0a100c;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}a{color:var(--blue)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:450px){.wrap{padding:10px}.card,.panel{padding:11px}.stat strong{font-size:18px}.agents{grid-template-columns:1fr}.top{align-items:flex-start}}
+
+.wm{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}.wm.open{display:flex}.wm .box{background:var(--p2);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:420px;width:100%;max-height:90vh;overflow:auto}.wm h3{margin:0 0 4px;font-size:16px}.wm .wb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:8px;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0a100c;color:var(--txt);font:inherit;font-weight:700;text-align:left;cursor:pointer}.wm .wb small{color:var(--muted);font-weight:400}.wm .wb.ok{border-color:#4b673e}.wm .note{font-size:11px;color:var(--muted);margin:10px 0 0}.wm .bad{font-size:11px;color:var(--y);background:#292112;border:1px solid #705b2d;border-radius:9px;padding:8px;margin-top:10px}.wm .x{margin-top:12px;width:100%}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">M</div><div><h1>PUMP.FUN MULTI-AGENT MASTER BOT</h1><small>Live launch scanner · Smart money · Risk filter · Auto trading (wallet-approved)</small></div></div><span class="pill" id="mode">● CONNECTING…</span></header>
+<div class="warn"><b>⚠ REAL MODE:</b> এখানে বাস্তব Solana ট্রানজ্যাকশান হয়। প্রতিটি Buy/Sell/Withdraw আপনার ওয়ালেটে approve করতে হবে। Pump.fun কয়েন অত্যন্ত ঝুঁকিপূর্ণ — পুরো টাকা হারানো সম্ভব, লাভের কোনো নিশ্চয়তা নেই। শুধু যতটুকু হারানো সহ্য করতে পারবেন ততটুকু ব্যবহার করুন।</div>
+<section class="stats">
+<div class="card stat"><small>Wallet balance</small><strong id="balance">—</strong><small id="balanceUsd"></small></div><div class="card stat"><small>New launches seen</small><strong id="detected">0</strong></div><div class="card stat"><small>Top-10 shortlist</small><strong id="shortCount">0</strong></div><div class="card stat"><small>Open trades</small><strong id="openCount">0</strong></div><div class="card stat"><small>Realized P/L</small><strong id="pnl">0.0000 SOL</strong></div>
+</section>
+<div class="layout"><section>
+<div class="panel"><div class="head"><h2>Multi-agent status</h2><span class="tag">LIVE CONNECTIONS</span></div><div class="agents" id="agents"></div><p class="hint">Status এখানে বাস্তব সংযোগ অনুযায়ী দেখায়। GMGN/Trenchie/Pumpscan/CopyPumpFun/copy.top-এর কোনো পাবলিক browser API নেই, তাই সেগুলো নকল “connected” দেখানো হয়নি; একই কাজ নিচের লাইভ এজেন্টগুলো on-chain trade data থেকে করে।</p></div>
+<div class="panel"><div class="head"><h2>Top 10 candidate coins</h2><span class="tag">LIVE SCORE</span></div><div style="overflow:auto"><table><thead><tr><th>RANK / TOKEN</th><th>AGE</th><th>MCAP</th><th>BUYERS</th><th>BUY/SELL (SOL)</th><th>SCORE</th><th>ACTION</th></tr></thead><tbody id="shortlist"><tr><td colspan="7" class="empty">Waiting for live launches…</td></tr></tbody></table></div><p class="hint">Score হলো Pump.fun-এর live trade data থেকে হিসাব করা একটি ফিল্টার — লাভের নিশ্চয়তা নয়।</p></div>
+<div class="panel"><div class="head"><h2>Open positions</h2><span class="tag">AUTO SL / TP</span></div><div id="positions" class="empty">কোনো open position নেই।</div><p class="hint">Stop-loss/Take-profit পেজ খোলা থাকা অবস্থায় সবসময় সক্রিয় থাকে; Sell-এর জন্য ওয়ালেটে approve করতে হয়।</p></div>
+<div class="panel"><div class="head"><h2>Trade history</h2><button onclick="exportCSV()">Export CSV</button></div><div style="overflow:auto"><table><thead><tr><th>COIN</th><th>ENTRY MC (SOL)</th><th>EXIT MC (SOL)</th><th>P/L (SOL)</th><th>REASON</th></tr></thead><tbody id="history"><tr><td colspan="5" class="empty">No trades yet</td></tr></tbody></table></div><p class="hint">P/L ওয়ালেটের আসল SOL পরিবর্তন থেকে নেওয়া (fee ও token account rent সহ)।</p></div>
+</section><aside>
+<div class="panel"><div class="head"><h2>Wallet</h2><span class="tag" id="walTag">NOT CONNECTED</span></div>
+<div class="wal"><span class="muted" id="walInfo" style="font-size:12px">Phantom / Solflare wallet connect করুন।</span><button class="primary" id="connBtn" onclick="toggleWallet()">Connect wallet</button></div>
+<div class="actions"><button id="depBtn" onclick="openSec('dep')">⬇ Deposit SOL</button><button id="wdBtn" onclick="openSec('wd')">⬆ Withdraw SOL</button><button onclick="refreshBalance(true)">↻ Refresh</button></div>
+<div class="sec" id="sec-dep"><b style="font-size:12px">Deposit (Solana / SOL)</b><div class="addr" id="depAddr">Wallet connect করুন</div><div class="actions" style="margin-top:0"><button onclick="copyAddr()">Copy address</button></div><p class="hint">শুধু <b>Solana নেটওয়ার্কে SOL</b> পাঠান (অন্য নেটওয়ার্ক/টোকেন পাঠালে হারিয়ে যেতে পারে)। ব্যালেন্স বাড়লেই এখানে ও log-এ দেখাবে। এটি আপনার নিজের ওয়ালেট — বট কোনো কাস্টডি রাখে না।</p></div>
+<div class="sec" id="sec-wd"><b style="font-size:12px">Withdraw (SOL)</b>
+<div class="field" style="margin-top:8px"><label>Destination Solana address</label><input id="wdTo" placeholder="Receiver wallet address" autocomplete="off"></div>
+<div class="field" style="margin-top:8px"><label>Amount (SOL)</label><div class="row"><input id="wdAmt" type="number" min="0" step="0.001" placeholder="0.00"><button onclick="wdMax()">MAX</button></div></div>
+<div class="actions"><button class="primary" id="wdGo" onclick="withdraw()">Withdraw (wallet approve)</button></div><p class="hint">ঠিকানা দুইবার মিলিয়ে নিন — blockchain ট্রানজ্যাকশান ফেরত নেওয়া যায় না। MAX দিলে fee-এর জন্য ০.০০৩ SOL রাখা হয়।</p></div>
+</div>
+<div class="panel"><div class="head"><h2>Master bot settings</h2><span class="tag">EDIT ANYTIME</span></div>
+<div class="fields">
+<div class="field"><label>Trade amount (SOL)</label><input id="budget" type="number" min="0.001" step="0.001"></div><div class="field"><label>Max open positions</label><input id="maxOpen" type="number" min="1" max="20"></div>
+<div class="field"><label>Stop-loss (%)</label><input id="sl" type="number" min="1" max="95"></div><div class="field"><label>Take-profit (%)</label><input id="tp" type="number" min="1"></div>
+<div class="field"><label>Minimum buyers</label><input id="minBuyers" type="number" min="1"></div><div class="field"><label>Buy/Sell ratio</label><input id="ratio" type="number" min="1" step=".1"></div>
+<div class="field"><label>Minimum market cap ($)</label><input id="minMcap" type="number" min="0"></div><div class="field"><label>Maximum market cap ($)</label><input id="maxMcap" type="number" min="1"></div>
+<div class="field"><label>Maximum token age (sec)</label><input id="maxAge" type="number" min="1"></div><div class="field"><label>Auto-buy</label><select id="autoBuy"><option value="yes">ON</option><option value="no">OFF</option></select></div>
+<div class="field"><label>Minimum score</label><input id="minScore" type="number" min="0" max="100"></div><div class="field"><label>Shortlist size</label><input value="10 coins" disabled></div>
+<div class="field"><label>Max single-holder / dev % (risk)</label><input id="maxHolder" type="number" min="1" max="100"></div><div class="field"><label>Slippage (%)</label><input id="slippage" type="number" min="1" max="50"></div>
+<div class="field"><label>Priority fee (SOL)</label><input id="priority" type="number" min="0" step="0.0001"></div><div class="field"><label>RPC URL</label><input id="rpc" placeholder="https://..."></div>
+<div class="field full"><label>Smart-money wallets (optional, comma/newline separated)</label><textarea id="smartList" rows="2" placeholder="যেসব wallet ফলো করতে চান তাদের address"></textarea></div>
+</div><div class="actions"><button class="primary" onclick="saveSettings()">Save settings</button><button class="primary" id="toggle" onclick="toggleBot()">▶ Start auto trading</button><button onclick="clearHistory()">Clear history</button></div><p class="hint">Save করলে পরের scan-এ নতুন settings ব্যবহার হয়। Public RPC ধীর/limit-যুক্ত হতে পারে — ভালো পারফরম্যান্সের জন্য নিজের RPC (Helius/QuickNode ইত্যাদি) দিন।</p></div>
+<div class="panel"><h2>Agent scoring logic</h2><p class="muted" style="font-size:11px;margin:0">Launch freshness + unique buyers + buy/sell pressure + market-cap range + risk filter (dev sell, dev/top-holder %) + smart-money wallet bonus। Dev sell করলে বা কোনো holder সীমার বেশি ধরলে token বাদ যায়।</p></div>
+<div class="panel"><h2>Activity log</h2><div id="log" class="log"><div>Ready. Wallet connect করে settings দিন, তারপর Start চাপুন।</div></div></div>
+</aside></div>
+<div class="footer">LIVE MODE · Data: PumpPortal WebSocket · Trades: PumpPortal trade-local, signed in your wallet · Not financial advice</div>
+</main><div class="wm" id="wmodal" onclick="if(event.target===this)closeWM()"><div class="box">
+<h3>Wallet Connect</h3><div class="muted" style="font-size:12px" id="wmSub">আপনার ওয়ালেট বেছে নিন</div>
+<div id="wmList"></div>
+<div class="bad" id="wmBad" style="display:none"></div>
+<p class="note">বট কখনো আপনার private key/seed চায় না বা দেখে না। প্রতিটি ট্রানজ্যাকশান আপনার ওয়ালেটে approve করতে হয়।</p>
+<button class="x" onclick="closeWM()">Close</button></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.98.0/lib/index.iife.min.js"></script>
+<script>
+const W3=window.solanaWeb3;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const SUPPLY=1e9, FEE_RESERVE=0.01, WD_RESERVE=0.003;
+const DEF={budget:0.02,maxOpen:2,sl:20,tp:50,minBuyers:20,ratio:1.5,minMcap:10000,maxMcap:100000,maxAge:180,autoBuy:'yes',minScore:70,maxHolder:20,slippage:15,priority:0.0005,rpc:'https://api.mainnet-beta.solana.com',smartList:''};
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let settings=Object.assign({},DEF,load('pfm_settings',{}));
+let positions=load('pfm_positions',[]),history=load('pfm_history',[]);
+let realized=history.reduce((a,h)=>a+(h.pnl||0),0);
+const tokens=new Map(),traded=new Set([...positions,...history].map(x=>x.mint).filter(Boolean));
+let S={pk:null,provider:null,balance:null,solUsd:0,ws:null,wsOk:false,wsTry:0,rpcOk:null,seen:0},running=false,busy=false,smartSet=new Set(),conn=null;
+const fmtSol=n=>(n<0?'-':'')+Math.abs(n).toFixed(4)+' SOL';
+const fmtUsd=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString(undefined,{maximumFractionDigits:0});
+const short=a=>a?a.slice(0,4)+'…'+a.slice(-4):'';
+function log(s){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+' — '+s;$('log').prepend(d);while($('log').children.length>200)$('log').lastChild.remove()}
+let toastT=null;function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>$('toast').style.display='none',2600)}
+const RPC_FALLBACKS=['https://solana-rpc.publicnode.com','https://api.mainnet-beta.solana.com'];let rpcAlt=null;
+function getConn(){const u=rpcAlt||settings.rpc;if(!conn||conn._u!==u){conn=new W3.Connection(u,'confirmed');conn._u=u}return conn}
+
+/* ---------- settings ---------- */
+function writeInputs(){for(const k of Object.keys(DEF))$(k).value=settings[k]}
+function parseSmart(){smartSet=new Set((settings.smartList.match(/[1-9A-HJ-NP-Za-km-z]{32,44}/g)||[]).filter(a=>{try{new W3.PublicKey(a);return true}catch(e){return false}}))}
+function read(){const n={};for(const k of Object.keys(DEF)){const v=$(k).value;n[k]=(k==='autoBuy'||k==='rpc'||k==='smartList')?v.trim():Number(v)}return n}
+function saveSettings(){const n=read();if(!(n.budget>0)||n.maxOpen<1||n.sl<=0||n.sl>=100||n.tp<=0||n.minBuyers<1||n.ratio<1||n.maxMcap<n.minMcap||n.maxAge<1||n.maxHolder<=0||n.slippage<1||n.slippage>50||n.priority<0||!/^https?:\/\//.test(n.rpc)){toast('Settings ঠিক করুন');return false}settings=n;rpcAlt=null;save('pfm_settings',settings);parseSmart();log('Settings saved · trade '+settings.budget+' SOL · SL '+settings.sl+'% · TP '+settings.tp+'% · smart wallets '+smartSet.size);toast('Settings saved');render();return true}
+
+/* ---------- price ---------- */
+async function fetchSolPrice(){
+  const srcs=[async()=>Number((await (await fetch('https://api.coinbase.com/v2/prices/SOL-USD/spot')).json()).data.amount),async()=>Number((await (await fetch('https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT')).json()).price)];
+  for(const f of srcs){try{const p=await f();if(p>0){S.solUsd=p;return}}catch(e){}}
+}
+
+/* ---------- live data (PumpPortal WebSocket) ---------- */
+function connectWS(){
+  try{S.ws=new WebSocket('wss://pumpportal.fun/api/data')}catch(e){return retryWS()}
+  const ws=S.ws;
+  ws.onopen=()=>{S.wsOk=true;S.wsTry=0;ws.send(JSON.stringify({method:'subscribeNewToken'}));const keys=[...tokens.keys()];if(keys.length)ws.send(JSON.stringify({method:'subscribeTokenTrade',keys}));log('Live feed connected (PumpPortal)');render()};
+  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}onMsg(m)};
+  ws.onclose=()=>{S.wsOk=false;render();retryWS()};
+  ws.onerror=()=>{try{ws.close()}catch(e){}};
+}
+function retryWS(){S.wsTry++;setTimeout(connectWS,Math.min(30000,1000*Math.pow(2,Math.min(S.wsTry,5))))}
+function wsSend(o){if(S.ws&&S.ws.readyState===1)S.ws.send(JSON.stringify(o))}
+function onMsg(m){
+  if(!m||!m.txType)return;
+  if(m.txType==='create'&&m.mint)return addToken(m);
+  if((m.txType==='buy'||m.txType==='sell')&&m.mint)onTrade(m);
+}
+function curvePrice(m){return(m.vSolInBondingCurve>0&&m.vTokensInBondingCurve>0)?m.vSolInBondingCurve/m.vTokensInBondingCurve:0}
+function addToken(m){
+  if(tokens.has(m.mint)||tokens.size>400)return;
+  const t={mint:m.mint,symbol:m.symbol||'?',name:m.name||'',creator:m.traderPublicKey,created:Date.now(),price:curvePrice(m),mcapSol:Number(m.marketCapSol)||0,buyers:new Set(),buyVol:0,sellVol:0,holders:new Map(),devSold:false,smart:false,maxHolderPct:0};
+  const dev=Number(m.initialBuy)||0;if(dev>0)t.holders.set(m.traderPublicKey,dev);
+  t.maxHolderPct=dev/SUPPLY*100;
+  tokens.set(m.mint,t);S.seen++;wsSend({method:'subscribeTokenTrade',keys:[m.mint]});
+}
+function onTrade(m){
+  const t=tokens.get(m.mint);if(!t)return;
+  const sol=Number(m.solAmount)||0,who=m.traderPublicKey;
+  if(m.txType==='buy'){if(who!==t.creator)t.buyers.add(who);t.buyVol+=sol;if(smartSet.has(who))t.smart=true}
+  else{t.sellVol+=sol;if(who===t.creator)t.devSold=true}
+  if(m.newTokenBalance!=null){t.holders.set(who,Number(m.newTokenBalance)||0);let mx=0;t.holders.forEach(v=>{if(v>mx)mx=v});t.maxHolderPct=mx/SUPPLY*100}
+  const p=curvePrice(m);if(p>0)t.price=p;if(m.marketCapSol)t.mcapSol=Number(m.marketCapSol);
+}
+const age=t=>Math.floor((Date.now()-t.created)/1000);
+const mcapUsd=t=>t.mcapSol*S.solUsd;
+const clean=t=>!t.devSold&&t.maxHolderPct<=settings.maxHolder;
+function score(t){
+  const fresh=Math.max(0,25-age(t)/settings.maxAge*25),buyers=Math.min(25,t.buyers.size/settings.minBuyers*15),pressure=Math.min(25,(t.buyVol/Math.max(t.sellVol,0.001))/settings.ratio*20);
+  const cap=(mcapUsd(t)>=settings.minMcap&&mcapUsd(t)<=settings.maxMcap)?15:0,risk=clean(t)?10:0;
+  return Math.min(100,Math.round(fresh+buyers+pressure+cap+risk+(t.smart?10:0)));
+}
+function qualified(t){
+  if(t.stub||traded.has(t.mint))return false;
+  const s=score(t);
+  return S.solUsd>0&&age(t)<=settings.maxAge&&mcapUsd(t)>=settings.minMcap&&mcapUsd(t)<=settings.maxMcap&&t.buyers.size>=settings.minBuyers&&t.buyVol>=t.sellVol*settings.ratio&&s>=settings.minScore&&clean(t);
+}
+
+/* ---------- wallet ---------- */
+const WALLETS=[
+  {id:'phantom',name:'Phantom',get:()=>(window.phantom&&window.phantom.solana&&window.phantom.solana.isPhantom)?window.phantom.solana:((window.solana&&window.solana.isPhantom)?window.solana:null),
+    deep:u=>'https://phantom.app/ul/browse/'+encodeURIComponent(u)+'?ref='+encodeURIComponent(location.origin)},
+  {id:'solflare',name:'Solflare',get:()=>(window.solflare&&window.solflare.isSolflare)?window.solflare:null,
+    deep:u=>'https://solflare.com/ul/v1/browse/'+encodeURIComponent(u)+'?ref='+encodeURIComponent(location.origin)}
+];
+function getProvider(id){
+  if(id){const w=WALLETS.find(x=>x.id===id);return w?w.get():null}
+  for(const w of WALLETS){const p=w.get();if(p)return p}
+  return window.solana&&typeof window.solana.connect==='function'?window.solana:null;
+}
+// ওয়ালেট এক্সটেনশন/অ্যাপ পেজ লোডের একটু পরে inject হয়, তাই কিছুক্ষণ অপেক্ষা করি
+async function waitProviders(ms){const t0=Date.now();while(Date.now()-t0<ms){if(getProvider())return;await sleep(150)}}
+const isHttps=()=>/^https?:$/.test(location.protocol)&&location.hostname!=='';
+function closeWM(){$('wmodal').classList.remove('open')}
+function copyPageLink(){const u=location.href;navigator.clipboard.writeText(u).then(()=>toast('Page link copied'),()=>toast('Copy ব্যর্থ'))}
+function openWM(){
+  const list=$('wmList'),bad=$('wmBad');let h='';
+  const mobile=/Android|iPhone|iPad/i.test(navigator.userAgent);
+  for(const w of WALLETS){
+    const found=!!w.get();
+    if(found)h+=`<button class="wb ok" onclick="connectWith('${w.id}')"><span>${w.name}<br><small>Detected — চাপুন, connect হবে</small></span><span>→</span></button>`;
+    else if(isHttps())h+=`<button class="wb" onclick="location.href=WALLETS.find(x=>x.id==='${w.id}').deep(location.href.split('#')[0])"><span>${w.name} অ্যাপে খুলুন<br><small>${w.name}-এর in-app browser-এ এই পেজ খুলবে</small></span><span>↗</span></button>`;
+    else h+=`<button class="wb" disabled style="opacity:.5"><span>${w.name}<br><small>এই পেজ থেকে খোলা যাচ্ছে না (নিচে দেখুন)</small></span></button>`;
+  }
+  const any=WALLETS.some(w=>w.get())||getProvider();
+  if(any&&!WALLETS.some(w=>w.get())){h=`<button class="wb ok" onclick="connectWith()"><span>Browser wallet<br><small>Detected — চাপুন</small></span><span>→</span></button>`+h}
+  h+=`<button class="wb" onclick="copyPageLink()"><span>Page link copy করুন<br><small>Wallet app-এর browser-এ paste করে খুলুন</small></span><span>⧉</span></button>`;
+  list.innerHTML=h;
+  if(!any){
+    bad.style.display='block';
+    bad.innerHTML=isHttps()
+      ?(mobile?'এই ব্রাউজারে (Chrome/Opera ইত্যাদি) ওয়ালেট এক্সটেনশন চলে না। উপরের <b>“Phantom অ্যাপে খুলুন”</b> চাপুন — Phantom অ্যাপের ভেতরের browser-এ বট খুলবে এবং সরাসরি connect হবে। অথবা Phantom অ্যাপ → Browser ট্যাবে এই লিংক paste করুন।'
+        :'কোনো ওয়ালেট এক্সটেনশন পাওয়া যায়নি। Phantom/Solflare এক্সটেনশন ইনস্টল করে পেজ রিফ্রেশ করুন, তারপর আবার চাপুন।')
+      :'<b>এই ফাইলটি সরাসরি ফোন/কম্পিউটার থেকে খোলা হয়েছে</b> (content:// বা file://)। এই অবস্থায় কোনো ওয়ালেটই connect হতে পারে না। ফাইলটি একটি https লিংকে hosting করুন (Netlify Drop / GitHub Pages / Cloudflare Pages — ফ্রি), তারপর সেই লিংক Phantom অ্যাপের Browser-এ খুলুন।';
+  }else bad.style.display='none';
+  $('wmodal').classList.add('open');
+}
+async function connectWith(id){
+  const p=getProvider(id);
+  if(!p){toast('ওয়ালেট পাওয়া যায়নি');return}
+  try{
+    toast('Wallet-এ approve করুন…');
+    const r=await p.connect();
+    const pub=(r&&r.publicKey)||p.publicKey;
+    if(!pub)throw new Error('Public key পাওয়া যায়নি');
+    await attach(p,pub,id);closeWM();
+  }catch(e){toast(rejected(e)?'Connect বাতিল করা হয়েছে':'Connect ব্যর্থ: '+(e.message||e));log('Wallet connect ব্যর্থ: '+(e.message||e))}
+}
+async function attach(p,pub,id){
+  S.provider=p;S.pk=new W3.PublicKey(pub.toString());S.balance=null;
+  save('pfm_wallet',id||'auto');
+  if(p.on&&!p._pfm){p._pfm=true;
+    p.on('disconnect',()=>{if(S.provider===p)onDisconnect()});
+    p.on('accountChanged',k=>{if(S.provider!==p)return;if(!k){onDisconnect();return}S.pk=new W3.PublicKey(k.toString());S.balance=null;log('Wallet changed: '+short(S.pk.toBase58()));refreshBalance();render()});
+  }
+  log('Wallet connected: '+short(S.pk.toBase58()));render();
+  await refreshBalance(true);
+  if(S.balance!=null)log('Balance: '+S.balance.toFixed(4)+' SOL — এখন Start চাপতে পারেন');
+}
+async function toggleWallet(){
+  if(S.pk){try{await S.provider.disconnect()}catch(e){}save('pfm_wallet','');onDisconnect();return}
+  toast('Wallet খোঁজা হচ্ছে…');
+  await waitProviders(1500);
+  const found=WALLETS.filter(w=>w.get());
+  if(found.length===1)return connectWith(found[0].id);
+  if(!found.length&&getProvider())return connectWith();
+  openWM();
+}
+// আগে approve করা থাকলে পেজ খুললেই চুপচাপ auto-reconnect (popup ছাড়া)
+async function autoReconnect(){
+  if(!load('pfm_wallet','')) return;
+  await waitProviders(2500);
+  const p=getProvider(load('pfm_wallet','')==='auto'?undefined:load('pfm_wallet',''))||getProvider();
+  if(!p)return;
+  try{const r=await p.connect({onlyIfTrusted:true});const pub=(r&&r.publicKey)||p.publicKey;if(pub)await attach(p,pub,load('pfm_wallet',''))}catch(e){}
+}
+function onDisconnect(){S.pk=null;S.provider=null;S.balance=null;if(running)toggleBot();log('Wallet disconnected');render()}
+async function refreshBalance(manual){
+  if(!S.pk)return;
+  const list=[rpcAlt||settings.rpc,settings.rpc,...RPC_FALLBACKS].filter((u,i,a)=>u&&a.indexOf(u)===i);
+  let ok=false,lastErr=null;
+  for(const u of list){
+    try{
+      rpcAlt=(u===settings.rpc)?null:u;
+      const b=(await getConn().getBalance(S.pk))/1e9;S.rpcOk=true;ok=true;
+      if(S.balance!=null&&b>S.balance+1e-9&&!busy)log('Deposit/incoming received: +'+(b-S.balance).toFixed(4)+' SOL');
+      S.balance=b;if(manual)toast('Balance: '+b.toFixed(4)+' SOL');
+      if(rpcAlt&&!S._rpcNoted){S._rpcNoted=true;log('Main RPC কাজ করছে না — ব্যাকআপ RPC ব্যবহার হচ্ছে (ভালো speed-এর জন্য Settings-এ নিজের RPC URL দিন)')}
+      break;
+    }catch(e){lastErr=e}
+  }
+  if(!ok){rpcAlt=null;S.rpcOk=false;if(manual)toast('Balance আনা যায়নি — Settings-এ অন্য RPC URL দিন')}
+  render();
+}
+function openSec(w){const el=$('sec-'+w),was=el.classList.contains('open');$('sec-dep').classList.remove('open');$('sec-wd').classList.remove('open');if(!was)el.classList.add('open');if(!S.pk&&!was)toast('আগে wallet connect করুন')}
+function copyAddr(){if(!S.pk)return toast('Wallet connect করুন');navigator.clipboard.writeText(S.pk.toBase58()).then(()=>toast('Address copied'),()=>toast('Copy ব্যর্থ — নিজে সিলেক্ট করে কপি করুন'))}
+function wdMax(){if(S.balance==null)return;$('wdAmt').value=Math.max(0,S.balance-WD_RESERVE).toFixed(4)}
+
+/* ---------- tx helpers ---------- */
+async function signSend(tx){
+  const p=S.provider;
+  if(p.signAndSendTransaction){const r=await p.signAndSendTransaction(tx);return typeof r==='string'?r:r.signature}
+  const signed=await p.signTransaction(tx);
+  return await getConn().sendRawTransaction(signed.serialize(),{maxRetries:3});
+}
+async function waitConfirm(sig){
+  for(let i=0;i<45;i++){
+    try{const r=await getConn().getSignatureStatuses([sig],{searchTransactionHistory:true});const st=r.value[0];
+      if(st){if(st.err)throw new Error('Transaction failed on-chain: '+JSON.stringify(st.err));if(st.confirmationStatus==='confirmed'||st.confirmationStatus==='finalized')return}}
+    catch(e){if(String(e.message).startsWith('Transaction failed'))throw e}
+    await sleep(1500);
+  }
+  throw new Error('Confirmation timeout — Solscan-এ দেখুন: '+sig);
+}
+async function txDelta(sig){
+  for(let i=0;i<6;i++){try{const t=await getConn().getTransaction(sig,{commitment:'confirmed',maxSupportedTransactionVersion:0});if(t&&t.meta)return(t.meta.postBalances[0]-t.meta.preBalances[0])/1e9}catch(e){}await sleep(1500)}
+  return null;
+}
+async function tokenBalance(mint){
+  try{const r=await getConn().getParsedTokenAccountsByOwner(S.pk,{mint:new W3.PublicKey(mint)});return r.value.reduce((a,x)=>a+(x.account.data.parsed.info.tokenAmount.uiAmount||0),0)}catch(e){return 0}
+}
+async function buildTrade(action,mint,amount,inSol){
+  const r=await fetch('https://pumpportal.fun/api/trade-local',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({publicKey:S.pk.toBase58(),action,mint,amount:amount,denominatedInSol:String(inSol),slippage:settings.slippage,priorityFee:settings.priority,pool:'auto'})});
+  if(!r.ok)throw new Error('Trade API '+r.status+': '+(await r.text()).slice(0,140));
+  return W3.VersionedTransaction.deserialize(new Uint8Array(await r.arrayBuffer()));
+}
+const rejected=e=>/reject|denied|cancel|declin/i.test(String(e&&e.message||e));
+
+/* ---------- trading ---------- */
+async function buyToken(t,why){
+  if(!S.pk)return toast('আগে wallet connect করুন');
+  if(busy)return toast('আরেকটি ট্রানজ্যাকশান চলছে');
+  if(positions.length>=settings.maxOpen)return toast('Max open positions পূর্ণ');
+  if(positions.some(p=>p.mint===t.mint))return;
+  if(S.balance==null||S.balance<settings.budget+FEE_RESERVE)return toast('Balance কম (trade + fee reserve লাগবে)');
+  busy=true;traded.add(t.mint);render();
+  try{
+    log('BUY '+t.symbol+' '+settings.budget+' SOL · '+why+' — wallet-এ approve করুন');
+    const tx=await buildTrade('buy',t.mint,settings.budget,true);
+    const sig=await signSend(tx);log('Buy sent: '+sig.slice(0,12)+'…');
+    await waitConfirm(sig);
+    const delta=await txDelta(sig);
+    let amt=0;for(let i=0;i<6&&amt<=0;i++){amt=await tokenBalance(t.mint);if(amt<=0)await sleep(1500)}
+    if(amt<=0)throw new Error('Token balance পাওয়া যায়নি — wallet দেখুন, sig: '+sig);
+    positions.push({mint:t.mint,symbol:t.symbol,tokens:amt,entry:settings.budget/amt,solIn:settings.budget,cost:delta!=null?-delta:settings.budget,sig,at:Date.now(),retryAt:0});
+    save('pfm_positions',positions);log('BOUGHT '+t.symbol+' · '+amt.toLocaleString()+' tokens · cost '+(delta!=null?(-delta).toFixed(4):settings.budget)+' SOL');
+  }catch(e){
+    if(rejected(e)){log('Buy approve করা হয়নি: '+t.symbol);toast('Buy rejected')}else{log('Buy ব্যর্থ '+t.symbol+': '+(e.message||e));toast('Buy ব্যর্থ')}
+  }finally{busy=false;refreshBalance();render()}
+}
+async function sellPosition(mint,reason){
+  const p=positions.find(x=>x.mint===mint);if(!p||busy||!S.pk)return;
+  busy=true;render();
+  try{
+    log('SELL '+p.symbol+' · '+reason+' — wallet-এ approve করুন');
+    const tx=await buildTrade('sell',mint,'100%',false);
+    const sig=await signSend(tx);log('Sell sent: '+sig.slice(0,12)+'…');
+    await waitConfirm(sig);
+    const delta=await txDelta(sig);
+    const t=tokens.get(mint),exitPrice=t&&t.price?t.price:p.entry;
+    const out=delta!=null?delta:p.solIn*(exitPrice/p.entry);
+    const pnl=out-p.cost;
+    history.unshift({mint,symbol:p.symbol,entry:p.entry,exit:exitPrice,pnl,reason,sig});realized+=pnl;
+    positions.splice(positions.indexOf(p),1);save('pfm_positions',positions);save('pfm_history',history);
+    wsSend({method:'unsubscribeTokenTrade',keys:[mint]});
+    log('SOLD '+p.symbol+' · '+reason+' · P/L '+fmtSol(pnl));
+  }catch(e){
+    p.retryAt=Date.now()+(rejected(e)?30000:15000);save('pfm_positions',positions);
+    log('Sell '+(rejected(e)?'approve করা হয়নি':'ব্যর্থ')+' '+p.symbol+(rejected(e)?'':': '+(e.message||e))+' — আবার চেষ্টা হবে');toast('Sell সম্পন্ন হয়নি');
+  }finally{busy=false;refreshBalance();render()}
+}
+async function withdraw(){
+  if(!S.pk)return toast('Wallet connect করুন');
+  if(busy)return toast('আরেকটি ট্রানজ্যাকশান চলছে');
+  const to=$('wdTo').value.trim(),amt=Number($('wdAmt').value);let dest;
+  try{dest=new W3.PublicKey(to);if(!W3.PublicKey.isOnCurve(dest.toBytes())&&!confirm('এই address wallet-এর মতো নয় (PDA/program address হতে পারে)। তবুও পাঠাবেন?'))return}catch(e){return toast('Destination address ভুল')}
+  if(!(amt>0))return toast('Amount দিন');
+  if(S.balance==null||amt+WD_RESERVE>S.balance+1e-9)return toast('Balance কম (fee-র জন্য ০.০০৩ SOL রাখুন)');
+  if(dest.equals(S.pk))return toast('নিজের address-এ পাঠানো যাবে না');
+  if(!confirm('Withdraw '+amt+' SOL\nTo: '+to+'\n\nনিশ্চিত?'))return;
+  busy=true;render();
+  try{
+    const lamports=Math.round(amt*1e9),c=getConn();
+    const destBal=await c.getBalance(dest);
+    if(destBal===0&&lamports<890880)throw new Error('নতুন account-এ কমপক্ষে ০.০০১ SOL পাঠাতে হবে (rent)');
+    const {blockhash}=await c.getLatestBlockhash('confirmed');
+    const tx=new W3.Transaction({feePayer:S.pk,recentBlockhash:blockhash}).add(W3.SystemProgram.transfer({fromPubkey:S.pk,toPubkey:dest,lamports}));
+    log('Withdraw '+amt+' SOL → '+short(to)+' — wallet-এ approve করুন');
+    const sig=await signSend(tx);await waitConfirm(sig);
+    log('Withdraw সম্পন্ন · '+sig.slice(0,12)+'…');toast('Withdraw সম্পন্ন');$('wdAmt').value='';
+  }catch(e){log('Withdraw '+(rejected(e)?'বাতিল':'ব্যর্থ: '+(e.message||e)));toast(rejected(e)?'Withdraw rejected':'Withdraw ব্যর্থ')}
+  finally{busy=false;refreshBalance();render()}
+}
+
+/* ---------- main loop ---------- */
+function tick(){
+  const now=Date.now();
+  // prune old tokens
+  tokens.forEach((t,m)=>{if(!positions.some(p=>p.mint===m)&&age(t)>settings.maxAge+60){tokens.delete(m);wsSend({method:'unsubscribeTokenTrade',keys:[m]})}});
+  // exits (always active while page open)
+  if(S.pk&&!busy){
+    for(const p of positions){
+      const t=tokens.get(p.mint);if(!t||!t.price||now<p.retryAt)continue;
+      const pct=(t.price/p.entry-1)*100;
+      if(pct<=-settings.sl){sellPosition(p.mint,'Stop-loss -'+settings.sl+'%');break}
+      if(pct>=settings.tp){sellPosition(p.mint,'Take-profit +'+settings.tp+'%');break}
+    }
+  }
+  // entries
+  if(running&&settings.autoBuy==='yes'&&S.pk&&!busy&&positions.length<settings.maxOpen){
+    const c=[...tokens.values()].filter(qualified).sort((a,b)=>score(b)-score(a))[0];
+    if(c)buyToken(c,'Master score '+score(c));
+  }
+  render();
+}
+function toggleBot(){
+  if(!running){
+    if(!S.pk)return toast('আগে wallet connect করুন');
+    if(S.balance==null){refreshBalance(true);return toast('Balance লোড হচ্ছে… একটু পরে আবার Start চাপুন')}
+    if(!saveSettings())return;
+    if(S.balance<settings.budget+FEE_RESERVE)return toast('Balance কম — কমপক্ষে '+(settings.budget+FEE_RESERVE).toFixed(3)+' SOL লাগবে (trade + fee)');
+    if(settings.autoBuy==='yes'&&!confirm('REAL MONEY: auto-buy চালু হলে শর্ত মিললেই আপনার ওয়ালেটে Buy approval আসবে এবং Stop-loss/Take-profit-এও Sell approval আসবে। চালু করবেন?'))return;
+    running=true;log('Auto trading started · live data');toast('Auto trading started');
+  }else{running=false;log('Auto trading stopped (open position-এর SL/TP সক্রিয় থাকবে)');toast('Stopped')}
+  render();
+}
+function clearHistory(){if(!confirm('Trade history মুছবেন? (open position থাকবে)'))return;history=[];realized=0;save('pfm_history',history);render();log('History cleared')}
+function exportCSV(){
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[['Coin','Mint','Entry price SOL','Exit price SOL','PnL SOL','Reason','Signature'],...history.map(h=>[h.symbol,h.mint,h.entry,h.exit,h.pnl,h.reason,h.sig])];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='pumpfun-live-trades.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/* ---------- render ---------- */
+function renderAgents(){
+  const a=[
+    ['Pump.fun Launch Feed','New token creation stream (PumpPortal WS)',S.wsOk?['LIVE','green']:['CONNECTING','yellow']],
+    ['Trade Flow Agent','Per-token buyers & buy/sell volume',S.wsOk?['LIVE','green']:['CONNECTING','yellow']],
+    ['Risk Agent','Dev sell · dev/top-holder % filter',S.wsOk?['LIVE','green']:['CONNECTING','yellow']],
+    ['Smart-Money Agent','Your tracked wallets: '+smartSet.size,smartSet.size?(S.wsOk?['LIVE','green']:['CONNECTING','yellow']):['NO WALLETS','yellow']],
+    ['Wallet / Execution','Wallet-signed trades via trade-local API',S.pk?['CONNECTED','green']:['NOT CONNECTED','red']],
+    ['Solana RPC','Balance & confirmations',S.rpcOk===true?['OK','green']:S.rpcOk===false?['ERROR','red']:['IDLE','yellow']]
+  ];
+  $('agents').innerHTML=a.map(x=>`<div class="agent"><b>${esc(x[0])} <span class="status ${x[2][1]}">● ${x[2][0]}</span></b><small>${esc(x[1])}</small></div>`).join('');
+}
+function render(){
+  renderAgents();
+  $('mode').textContent=!S.wsOk?'● CONNECTING…':running?'● LIVE BOT RUNNING':'● LIVE FEED (bot stopped)';
+  $('balance').textContent=S.balance!=null?S.balance.toFixed(4)+' SOL':'—';
+  $('balanceUsd').textContent=(S.balance!=null&&S.solUsd)?'≈ $'+(S.balance*S.solUsd).toFixed(2):(S.solUsd?'SOL $'+S.solUsd.toFixed(2):'');
+  $('detected').textContent=S.seen;$('pnl').textContent=fmtSol(realized);$('openCount').textContent=positions.length;
+  $('walTag').textContent=S.pk?'CONNECTED':'NOT CONNECTED';$('connBtn').textContent=S.pk?'Disconnect':'Connect wallet';
+  $('walInfo').textContent=S.pk?short(S.pk.toBase58())+' · '+(S.balance!=null?S.balance.toFixed(4)+' SOL':'…'):'Phantom / Solflare wallet connect করুন।';
+  $('depAddr').textContent=S.pk?S.pk.toBase58():'Wallet connect করুন';
+  $('toggle').textContent=running?'■ Stop auto trading':'▶ Start auto trading';$('toggle').className=running?'stop':'primary';
+  $('wdGo').disabled=busy;
+  const top=[...tokens.values()].filter(t=>!t.stub&&age(t)<=settings.maxAge).sort((a,b)=>score(b)-score(a)).slice(0,10);
+  $('shortCount').textContent=top.length;
+  $('shortlist').innerHTML=top.length?top.map((t,i)=>{const s=score(t);return `<tr><td><b>#${i+1} ${esc(t.symbol)}</b>${t.smart?' <span class="green">★smart</span>':''}${clean(t)?'':' <span class="red">⚠risk</span>'}<span class="sub">${esc(short(t.mint))}</span></td><td>${age(t)}s</td><td>${S.solUsd?fmtUsd(mcapUsd(t)):'—'}</td><td>${t.buyers.size}</td><td>${t.buyVol.toFixed(2)} / ${t.sellVol.toFixed(2)}</td><td class="${s>=settings.minScore?'green':'yellow'}">${s}/100</td><td><button class="buy" data-buy="${esc(t.mint)}" ${busy?'disabled':''}>BUY</button></td></tr>`}).join(''):`<tr><td colspan="7" class="empty">${S.wsOk?'No recent launches yet…':'Connecting to live feed…'}</td></tr>`;
+  $('positions').className=positions.length?'':'empty';
+  $('positions').innerHTML=positions.length?positions.map(p=>{const t=tokens.get(p.mint),cur=t&&t.price?t.price:p.entry,pct=(cur/p.entry-1)*100,pl=p.solIn*pct/100;return `<div class="pos"><div><b>${esc(p.symbol)}</b><span class="sub">${p.tokens.toLocaleString(undefined,{maximumFractionDigits:0})} tokens · MC entry ${(p.entry*SUPPLY).toFixed(1)} → now ${(cur*SUPPLY).toFixed(1)} SOL</span><span class="${pl>=0?'green':'red'}">${pct.toFixed(1)}% · ~${fmtSol(pl)}</span></div><button class="sell" data-sell="${esc(p.mint)}" ${busy?'disabled':''}>Sell</button></div>`}).join(''):'কোনো open position নেই।';
+  $('history').innerHTML=history.length?history.slice(0,100).map(h=>`<tr><td>${esc(h.symbol)}</td><td>${(h.entry*SUPPLY).toFixed(1)}</td><td>${(h.exit*SUPPLY).toFixed(1)}</td><td class="${h.pnl>=0?'green':'red'}">${fmtSol(h.pnl)}</td><td>${esc(h.reason)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No trades yet</td></tr>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-buy]'),s=e.target.closest('[data-sell]');
+  if(b){const t=tokens.get(b.dataset.buy);if(t){const n=read();if(n.budget>0)settings.budget=n.budget;buyToken(t,'Manual buy')}}
+  if(s){if(confirm('এই position বিক্রি করবেন?'))sellPosition(s.dataset.sell,'Manual sell')}
+});
+
+/* ---------- init ---------- */
+writeInputs();parseSmart();
+// restore open positions: keep price feed alive for them
+positions.forEach(p=>{tokens.set(p.mint,{mint:p.mint,symbol:p.symbol,stub:true,created:0,price:p.entry,mcapSol:0,buyers:new Set(),buyVol:0,sellVol:0,holders:new Map(),devSold:false,smart:false,maxHolderPct:0})});
+if(!W3)toast('web3.js লোড হয়নি — ইন্টারনেট/adblock চেক করুন');
+fetchSolPrice().then(render);setInterval(fetchSolPrice,30000);
+connectWS();setInterval(tick,1000);setInterval(()=>refreshBalance(),15000);
+if(positions.length)log('Restored '+positions.length+' open position(s) from last session — wallet connect করলে SL/TP আবার সক্রিয় হবে');
+render();autoReconnect();
+</script></body></html>
